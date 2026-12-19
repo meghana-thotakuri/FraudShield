@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+pytesseract
+pillow
+pymupdf
+ultralytics
+shap
+sqlalchemy
+python-multipart
+httpx

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FraudShield - Submit Claim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛡️ FraudShield</div>
+    <nav>
+      <a class="active" href="index.html">Submit Claim</a>
+      <a href="dashboard.html">Investigator Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Submit an insurance claim</h1>
+    <p class="muted">Enter the claim details, add your documents and accident photos, then check the fraud risk. The score is a risk estimate for human review, not proof of fraud.</p>
+
+    <div id="status-banner" class="banner hidden"></div>
+
+    <div class="tools">
+      <button type="button" class="btn secondary" id="btn-sample-genuine" disabled>Load sample (genuine)</button>
+      <button type="button" class="btn secondary" id="btn-sample-fraud" disabled>Load sample (suspicious)</button>
+      <button type="button" class="btn secondary" id="btn-sample-bill">Download matching sample bill</button>
+      <span class="muted">Demo helpers. They fill the form with real rows from the dataset.</span>
+    </div>
+
+    <form id="claim-form">
+      <div id="form-sections"></div>
+
+      <section class="card">
+        <h2>6. Supporting documents <span class="optional">(optional)</span></h2>
+        <div class="choice">
+          <label class="radio"><input type="radio" name="doc_mode" value="upload" checked> Upload documents</label>
+          <label class="radio"><input type="radio" name="doc_mode" value="manual"> I don't have documents, I will enter the details</label>
+        </div>
+
+        <div id="doc-upload-box">
+          <p class="muted">Upload your insurance policy document. Click <b>+</b> to add more, such as the repair bill or accident report. PDF or image, up to 10 MB each.</p>
+          <div id="doc-rows"></div>
+          <button type="button" class="add-btn" id="btn-add-doc">+ Add another document</button>
+        </div>
+
+        <div id="doc-manual-box" class="hidden">
+          <p class="muted">Enter the details instead. Claims without documents get an extra review flag, because the details cannot be checked against a document. The repair bill amount above (section 5) is required in this mode.</p>
+          <div class="grid">
+            <div class="field">
+              <label for="m_garage">Repair shop / garage name</label>
+              <input type="text" id="m_garage" maxlength="120">
+            </div>
+            <div class="field wide">
+              <label for="m_notes">Other details about the policy or repair (optional)</label>
+              <textarea id="m_notes" rows="3" maxlength="800"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>7. Accident photos <span class="required">(required)</span></h2>
+        <p class="muted">Upload at least one clear photo of the damaged vehicle. Click <b>+</b> to add photos from other angles. JPG, PNG, BMP or WEBP, up to 10 MB each.</p>
+        <div id="img-rows"></div>
+        <button type="button" class="add-btn" id="btn-add-img">+ Add another photo</button>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn" id="btn-submit" disabled>Submit claim and check risk</button>
+        <button type="reset" class="btn secondary" id="btn-reset">Clear form</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>FraudShield - AI-Driven Automobile Insurance Fraud Detection and Risk Assessment</footer>
+
+    <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/claim-form.js"></script>
+  <script src="js/submit.js"></script>
+</body>
+</html>

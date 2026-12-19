@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FraudShield - Claim Result</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛡️ FraudShield</div>
+    <nav>
+      <a href="index.html">Submit Claim</a>
+      <a href="dashboard.html">Investigator Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Fraud risk result</h1>
+    <div id="status-banner" class="banner hidden"></div>
+
+    <div id="empty-state" class="card empty">
+      No claim selected yet. Submit a claim, or open one from the investigator dashboard.
+      <br><br>
+      <a class="btn" href="index.html">Submit a claim</a>
+      <a class="btn secondary" href="dashboard.html">Open dashboard</a>
+    </div>
+
+    <div id="result-area" class="hidden">
+      <section class="card summary">
+        <div>
+          <div class="muted">Claim</div>
+          <h2 id="r-claim-number">-</h2>
+          <div id="r-customer" class="muted"></div>
+          <div id="r-amount" class="muted"></div>
+          <div id="r-status" class="muted"></div>
+        </div>
+        <div>
+          <div class="big" id="r-probability">-</div>
+          <div class="muted">Fraud probability</div>
+        </div>
+        <div>
+          <span class="badge None" id="r-risk-badge">-</span>
+          <div class="muted" id="r-review"></div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="assess-box">
+        <h3>Not assessed yet</h3>
+        <p class="muted">This claim has been saved, but the fraud risk has not been calculated.</p>
+        <button type="button" class="btn" id="btn-assess">Run assessment now</button>
+      </section>
+
+      <div id="assessed-area" class="hidden">
+        <section class="card" id="summary-card">
+          <h3>In plain English</h3>
+          <p class="headline" id="r-headline"></p>
+          <p class="muted" id="r-advice"></p>
+          <div class="two-col">
+            <div>
+              <h4>The money</h4>
+              <div id="r-money"></div>
+            </div>
+            <div>
+              <h4>Fact checks</h4>
+              <ul class="checks" id="r-checks"></ul>
+            </div>
+          </div>
+          <p class="disclaimer" id="r-summary-note"></p>
+        </section>
+        <p class="muted hidden" id="no-summary">This claim was assessed before the plain-English summary existed. Re-run the assessment (investigator actions) to add it.</p>
+        <section class="card">
+          <h3>Why this score? (SHAP explanation)</h3>
+          <p class="muted" id="r-thresholds"></p>
+          <div class="two-col">
+            <div>
+              <h4>Details that increased the risk</h4>
+              <div id="r-risk-factors"></div>
+            </div>
+            <div>
+              <h4>Details that decreased the risk</h4>
+              <div id="r-protective"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Review flags</h3>
+          <ul class="flags" id="r-flags"></ul>
+        </section>
+      </div>
+
+      <section class="card">
+        <h3>Documents (read by OCR)</h3>
+        <div id="r-documents" class="table-wrap"></div>
+      </section>
+
+      <section class="card">
+        <h3>Accident photos (analysed by YOLO)</h3>
+        <div id="r-images" class="image-grid"></div>
+      </section>
+
+      <section class="card hidden" id="investigator-panel">
+        <h3>Investigator actions</h3>
+        <div class="status-panel">
+          <button type="button" class="btn secondary" data-status="Under review">Mark: Under review</button>
+          <button type="button" class="btn secondary" data-status="Escalated">Mark: Escalated</button>
+          <button type="button" class="btn secondary" data-status="Closed">Mark: Closed</button>
+          <button type="button" class="btn" id="btn-reassess">Re-run assessment</button>
+        </div>
+        <p class="muted">Re-run the assessment after any change to the claim or its documents.</p>
+      </section>
+
+      <p class="disclaimer">
+        This is a risk score from a statistical model. It is not proof of fraud. SHAP only explains what influenced the score. A human must review the claim before any decision.
+      </p>
+      <div class="actions">
+        <a class="btn" href="index.html">Submit another claim</a>
+        <a class="btn secondary" href="dashboard.html">Investigator dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>FraudShield - AI-Driven Automobile Insurance Fraud Detection and Risk Assessment</footer>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/result.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+uploads/
+test_logs/
+data/last_claim.txt
+/yolov8*.pt
+app/vision/runs/
+data/raw/
+data/processed/train.csv
+data/processed/test.csv
+data/damage_dataset/

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FraudShield - Investigator Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛡️ FraudShield</div>
+    <nav>
+      <a href="index.html">Submit Claim</a>
+      <a class="active" href="dashboard.html">Investigator Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Investigator dashboard</h1>
+    <p class="muted">Submitted claims, with the highest risk first.</p>
+    <div id="status-banner" class="banner hidden"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="muted">Total claims</div><div class="num" id="s-total">-</div></div>
+      <div class="stat"><div class="muted">High risk</div><div class="num up" id="s-high">-</div></div>
+      <div class="stat"><div class="muted">Medium risk</div><div class="num" id="s-medium">-</div></div>
+      <div class="stat"><div class="muted">Low risk</div><div class="num down" id="s-low">-</div></div>
+      <div class="stat"><div class="muted">Not assessed</div><div class="num" id="s-none">-</div></div>
+    </div>
+
+    <section class="card">
+      <div class="tools">
+        <label for="risk-filter" style="margin:0">Show:</label>
+        <select id="risk-filter">
+          <option value="">All claims (High risk first)</option>
+          <option value="High">High risk only</option>
+          <option value="Medium">Medium risk only</option>
+          <option value="Low">Low risk only</option>
+        </select>
+        <input type="search" id="search" class="search" placeholder="Search name, policy or claim number">
+        <button type="button" class="btn secondary" id="btn-refresh">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Claim no.</th><th>Customer</th><th>Policy</th><th>Amount</th>
+              <th>Risk</th><th>Probability</th><th>Status</th><th>Submitted</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="claims-body">
+            <tr><td colspan="9" class="empty">Loading claims...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>FraudShield - AI-Driven Automobile Insurance Fraud Detection and Risk Assessment</footer>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
